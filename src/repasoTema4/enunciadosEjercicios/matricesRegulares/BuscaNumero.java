@@ -10,6 +10,10 @@ import java.util.Scanner;
 /// Pide al usuario un número e indica cuántas veces aparece y en qué posiciones.
 /// Si no aparece, informa de que no se encuentra en la matriz.
 ///
+/// ## Pista
+/// En `RepasoMatrices2` puedes repasar el recorrido completo con dos bucles. Compara cada celda con el valor leído;
+/// no detengas la búsqueda en la primera coincidencia si también necesitas contar e imprimir todas las posiciones.
+///
 public class BuscaNumero {
     public static void main(String[] args) {
         Scanner input = new Scanner(System.in);

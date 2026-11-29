@@ -10,6 +10,10 @@ import java.util.Random;
 /// y la de la diagonal que comienza en la esquina inferior izquierda.
 /// Si la matriz no es cuadrada, suma los elementos disponibles de cada diagonal.
 ///
+/// ## Pista
+/// En `RepasoMatrices2` puedes repasar cómo los índices de fila y columna recorren una matriz.
+/// Observa cómo cambian ambos índices al avanzar por cada diagonal y limita el recorrido a las dimensiones disponibles.
+///
 public class SumaDiagonal {
     public static void main(String[] args) {
         Random random = new Random();

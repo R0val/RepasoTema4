@@ -7,6 +7,10 @@ import java.util.Random;
 ///
 /// Dada una matriz irregular creada aleatoriamente, indica cuántos son pares y cuántos impares.
 ///
+/// ## Pista
+/// Repasa el recorrido de matrices irregulares en `RepasoMatrices2`: cada fila tiene su propia longitud.
+/// El operador resto `%` permite distinguir si un número es divisible entre dos.
+///
 public class ParesImpares {
     public static void main(String[] args) {
         Random random = new Random();

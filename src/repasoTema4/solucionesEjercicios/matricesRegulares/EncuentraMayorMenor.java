@@ -8,7 +8,7 @@ import java.util.Random;
 ///
 /// Indica el máximo y mínimo valor de la matriz. En caso de que este valor aparezca varias veces deberás indicarlo
 ///
-/// La matriz se genera aleatoriamente y sus valores van del 0 al 9
+/// La matriz se genera aleatoriamente y sus valores van del 0 al 8.
 ///
 
 public class EncuentraMayorMenor {
@@ -16,7 +16,10 @@ public class EncuentraMayorMenor {
         // La matriz aleatoria sirve como conjunto de datos para localizar extremos y contar sus apariciones.
         Random random = new Random();
 
+        // Las dimensiones se escogen por separado; al ser una matriz regular, cada fila tiene igual longitud.
         int[][] matriz = new int[random.nextInt(9) + 1][random.nextInt(9) + 1];
+        // Se carga cada posición con un valor aleatorio entre 0 y 8.
+        // Imprimir cada fila facilita comprobar el resultado del análisis.
         for (int row = 0; row < matriz.length; row++){
             for (int col = 0; col < matriz[0].length; col++){
                 matriz[row][col] = random.nextInt(9);
@@ -28,14 +31,18 @@ public class EncuentraMayorMenor {
         }
         System.out.println();
 
-        // Estos valores iniciales garantizan que el primer elemento recorrido pueda establecer cada extremo.
+        ///A partir de aquí comienza el ejercicio
+
+        // Los centinelas aseguran que cualquier valor de la matriz pueda sustituir inicialmente los extremos.
         int minimo = Integer.MAX_VALUE;
         int maximo = Integer.MIN_VALUE;
 
+        // Los contadores se establecen en 1 cuando se encuentra por primera vez cada extremo.
         int aparicionesMinimo = 0;
         int aparicionesMaximo = 0;
 
-        // Se compara cada celda con los extremos encontrados hasta ese momento.
+        // Se visita cada elemento: si iguala un extremo, aumenta su contador; si lo supera,
+        // ese elemento pasa a ser el nuevo extremo y su contador vuelve a 1.
         for (int row  = 0; row < matriz.length; row++){
             for (int col = 0; col < matriz[0].length; col++){
                 if (matriz[row][col] == minimo)

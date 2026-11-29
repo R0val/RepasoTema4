@@ -8,6 +8,10 @@ import java.util.Random;
 /// La matriz tiene tres filas de longitudes 3, 5 y 2, y contiene valores aleatorios entre 0 y 49.
 /// Encuentra el valor máximo, indica cuántas veces aparece y muestra todas las posiciones en las que se encuentra.
 ///
+/// ## Pista
+/// En `RepasoMatrices2` puedes repasar el recorrido de cada fila irregular. Primero localiza el máximo y cuenta sus apariciones;
+/// después vuelve a recorrer la matriz para mostrar todas las coordenadas que contienen ese valor.
+///
 public class BuscarMayor {
     public static void main(String[] args) {
         Random random = new Random();

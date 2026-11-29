@@ -8,7 +8,7 @@ import java.util.Random;
 ///
 /// Deberás imprimir la suma de las filas y columnas de la matriz y luego, la suma de todos los valores de la misma
 ///
-/// La matriz se genera aleatoriamente y sus valores van del 0 al 9
+/// La matriz se genera aleatoriamente y sus valores van del 0 al 8.
 ///
 
 public class SumaFilasColumnas {
@@ -16,26 +16,32 @@ public class SumaFilasColumnas {
         // Random permite crear dimensiones y contenido distintos en cada ejecución.
         Random random = new Random();
 
-        // Se eligen entre 1 y 9 filas y columnas; cada celda recibe un entero entre 0 y 8.
+        // Se elige independientemente entre 1 y 9 filas y columnas. La matriz sigue siendo regular:
+        // todas sus filas tienen la misma longitud.
         int[][] matriz = new int[random.nextInt(9) + 1][random.nextInt(9) + 1];
+        // Se visita cada celda por filas y se le asigna un entero aleatorio entre 0 y 8.
         for (int row = 0; row < matriz.length; row++){
             for (int col = 0; col < matriz[0].length; col++){
                 matriz[row][col] = random.nextInt(9);
             }
         }
 
+        // Arrays.toString representa en una línea todos los valores de una fila.
         for (int row = 0; row < matriz.length; row++){
             System.out.println(Arrays.toString(matriz[row]));
         }
         System.out.println();
 
-        // Se usan acumuladores separados para las sumas parciales y la suma global.
+        ///A partir de aquí comienza el ejercicio
+
+        // Cada objetivo necesita su propio acumulador: sumaFila, sumaColumna y sumaTotal.
         int sumaTotal = 0;
         int sumaFila = 0;
         int sumaColumna = 0;
 
         System.out.println("Suma de todas las filas");
-        // Para cada fila se suman sus columnas y se reinicia el acumulador antes de la siguiente.
+        // El bucle exterior selecciona una fila y el interior suma sus columnas.
+        // Después de mostrar la suma, se pone a cero para empezar la siguiente fila.
         for (int row = 0; row < matriz.length; row++){
             for (int col = 0; col < matriz[0].length; col++){
                 sumaFila += matriz[row][col];
@@ -46,7 +52,8 @@ public class SumaFilasColumnas {
         System.out.println();
 
         System.out.println("Suma de todas las columnas");
-        // Aquí se fija la columna y se recorren las filas para sumar verticalmente.
+        // Aquí se intercambia el orden de los bucles: se fija una columna y se recorren las filas.
+        // También se reinicia el acumulador tras mostrar cada suma.
         for (int col = 0; col < matriz[0].length; col++){
             for (int row = 0; row < matriz.length; row++){
                 sumaColumna += matriz[row][col];
@@ -57,7 +64,7 @@ public class SumaFilasColumnas {
         System.out.println();
 
         System.out.println("Suma de todos los valores de la matriz");
-        // La suma total visita cada celda una vez, igual que un recorrido completo por filas.
+        // La suma total recorre cada celda una vez y conserva el acumulado hasta el final.
         for (int row = 0; row < matriz.length; row++){
             for (int col = 0; col < matriz[0].length; col++){
                 sumaTotal+= matriz[row][col];

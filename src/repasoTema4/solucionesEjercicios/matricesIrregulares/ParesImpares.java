@@ -4,26 +4,30 @@ import java.util.Random;
 
 public class ParesImpares {
     public static  void main(String args[]) {
-        // Se crea una cantidad aleatoria de filas y cada una recibe una longitud independiente.
+        // Random hace que el número de filas y la longitud de cada fila varíen en cada ejecución.
         Random random = new Random();
 
-        //Crear una matriz irregular aleatoria
+        // Se crea el array de filas sin crearlas todavía.
         int[][] matrizIrregular = new int[random.nextInt(9) + 1][];
+        // Cada fila recibe de forma independiente entre 1 y 9 posiciones.
         for (int row = 0; row < matrizIrregular.length; row++) {
             matrizIrregular[row] = new int[random.nextInt(9) + 1];
         }
 
-        // Se asigna a cada celda un valor entre 0 y 49.
+        // Se recorren las longitudes reales de las filas y se asignan valores entre 0 y 49.
         for (int row = 0; row < matrizIrregular.length; row++) {
             for (int col =  0; col < matrizIrregular[row].length; col++) {
                 matrizIrregular[row][col] = random.nextInt(50);
             }
         }
 
-        // Los contadores empiezan en cero y se incrementan según el resto al dividir por dos.
+        ///A partir de aquí comienza el ejercicio
+
+        // Cada elemento se clasificará como par o impar; % 2 devuelve el resto de dividirlo entre dos.
         int pares = 0;
         int impares = 0;
 
+        // Un recorrido completo cuenta cada elemento exactamente una vez, incluso con filas desiguales.
         for (int row = 0; row < matrizIrregular.length; row++) {
             for (int col =  0; col < matrizIrregular[row].length; col++) {
                 if  (matrizIrregular[row][col] % 2 == 0)

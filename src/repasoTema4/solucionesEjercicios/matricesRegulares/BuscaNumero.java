@@ -9,35 +9,40 @@ import java.util.Scanner;
 ///
 /// Deberás indicar cuántas veces aparece el número y en qué posición.
 ///
-/// La matriz se crea aleatoriamente y sus valores van del 0 al 9
+/// La matriz se crea aleatoriamente y sus valores van del 0 al 9.
 ///
 public class BuscaNumero {
     public static void main(String args[]) {
-        // Scanner lee el valor que se buscará y Random prepara una matriz de ejemplo.
+        // Scanner permite leer el dato escrito por teclado; Random prepara una matriz distinta en cada ejecución.
         Scanner input = new Scanner(System.in);
         Random random = new Random();
 
-        // La bandera indica si hubo alguna coincidencia; el contador registra todas las coincidencias.
-        boolean encontrado = false;
-        int apariciones = 0;
-        int busqueda;
-
+        // Se escogen entre 1 y 9 filas y columnas. Los valores aleatorios posibles son de 0 a 8.
         int[][] matriz = new int[random.nextInt(9) + 1][random.nextInt(9) + 1];
-        // El recorrido completo permite informar todas las posiciones, no solo la primera.
+        // Se muestra la matriz antes de pedir el número, para que el usuario pueda consultarla.
         for (int row = 0; row < matriz.length; row++){
             for (int col = 0; col < matriz[0].length; col++){
                 matriz[row][col] = random.nextInt(9);
             }
         }
 
+        ///A partir de aquí comienza el ejercicio
+
+        // La bandera distingue entre cero coincidencias y al menos una; el contador las cuantifica.
+        boolean encontrado = false;
+        int apariciones = 0;
+        int busqueda;
+
         for (int row = 0; row < matriz.length; row++){
             System.out.println(Arrays.toString(matriz[row]));
         }
 
+        // nextInt espera que se introduzca un entero; después se cierra la entrada estándar asociada al Scanner.
         System.out.println("Ingresa el valor que quiere buscar: ");
         busqueda = input.nextInt();
         input.close();
 
+        // Se recorre toda la matriz para encontrar todas las coincidencias y conservar sus coordenadas.
         for (int row = 0; row < matriz.length; row++){
             for (int col = 0; col < matriz[row].length; col++){
                 if (matriz[row][col] == busqueda){
@@ -48,7 +53,7 @@ public class BuscaNumero {
             }
         }
 
-        // Al terminar el recorrido se distingue entre una o más coincidencias y ninguna.
+        // El mensaje final depende de si la bandera cambió durante el recorrido.
         if (encontrado)
             System.out.println("\nEl número " + busqueda + " aparece un total de " + apariciones + " vez/veces.");
         else

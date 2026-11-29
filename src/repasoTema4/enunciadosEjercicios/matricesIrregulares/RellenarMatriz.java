@@ -6,6 +6,10 @@ package repasoTema4.enunciadosEjercicios.matricesIrregulares;
 /// La matriz tiene cuatro filas de longitudes 2, 4, 1 y 3.
 /// Rellénala secuencialmente desde 0 y muestra la suma de los valores de cada fila.
 ///
+/// ## Pista
+/// `RepasoMatrices1` muestra cómo se declaran filas de longitudes distintas y `RepasoMatrices2` cómo recorrerlas.
+/// Usa la longitud de la fila actual y conserva el contador secuencial al pasar de una fila a la siguiente.
+///
 public class RellenarMatriz {
     public static void main(String[] args) {
         int[][] matrizIrregular = new int[4][];

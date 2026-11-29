@@ -8,6 +8,10 @@ import java.util.Random;
 /// Se proporciona una matriz regular con tamaño y valores aleatorios.
 /// Imprime la suma de cada fila, la suma de cada columna y la suma total de todos sus valores.
 ///
+/// ## Pista
+/// Repasa los bucles anidados de `RepasoMatrices2`: para las columnas, cambia cuál de los índices avanza en el bucle exterior.
+/// Usa un acumulador y recuerda reiniciarlo después de calcular cada suma parcial.
+///
 public class SumaFilasColumnas {
     public static void main(String[] args) {
         Random random = new Random();

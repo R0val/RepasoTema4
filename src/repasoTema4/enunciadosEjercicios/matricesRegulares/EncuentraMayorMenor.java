@@ -8,6 +8,10 @@ import java.util.Random;
 /// Se proporciona una matriz regular con tamaño y valor aleatorios.
 /// Encuentra e imprime el valor máximo y el mínimo, indicando cuántas veces aparece cada uno.
 ///
+/// ## Pista
+/// Repasa el recorrido por filas de `RepasoMatrices2`. Mantén un máximo, un mínimo y un contador para cada uno.
+/// Si encuentras un nuevo extremo, reinicia su contador; si se repite, incrementa ese contador.
+///
 public class EncuentraMayorMenor {
     public static void main(String[] args) {
         Random random = new Random();
